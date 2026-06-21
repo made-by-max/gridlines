@@ -1,0 +1,29 @@
+.nav {
+  container-type: inline-size;
+  container-name: nav;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--size-3);
+}
+
+.home {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  line-height: var(--leading-loose);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cells {
+  display: flex;
+  border-left: 1px solid var(--line-2);
+}

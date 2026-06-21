@@ -1,0 +1,102 @@
+/* ── Desktop layout (≥800px) ──────────────────────────────────────── */
+
+.section {
+  display: grid;
+  grid-template-columns: var(--gutter-width, var(--size-10)) 1fr;
+  border-top: 1px solid var(--line);
+}
+
+.noGutter {
+  grid-template-columns: 1fr;
+}
+
+/* Gutter column */
+.gutter {
+  border-right: 1px solid var(--line);
+  /* overflow: clip does not create a scroll container, so position: sticky
+     on .gutterInner is not constrained. It clips the rotated label visually. */
+  /*overflow: clip;*/
+  position: relative;
+  min-height: var(--size-20);
+}
+
+/* Sticky container inside the gutter */
+.gutterInner {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--size-3);
+
+  gap: var(--size-2);
+}
+
+/* Small colored marker square at the top of the gutter */
+.accentSquare {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  background-color: var(--accent);
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}
+
+/* Gutter label — horizontal text rotated -90deg.
+   Transform does not affect layout footprint, so the gutter track width
+   stays at --gutter-width regardless of label text length.
+   overflow: clip on .gutter clips any visual overflow. */
+.label {
+  composes: vlabel from global;
+  white-space: nowrap;
+  transform: rotate(90deg) translateY(-75%) translateX(50%);
+
+  transform-origin: top;
+}
+
+/* Content column */
+.content {
+  padding: var(--size-4);
+  min-width: 0;
+}
+
+/* ── Mobile layout (<800px) ──────────────────────────────────────── */
+
+@media (width < 800px) {
+  .section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Gutter becomes a horizontal sticky bar above the content */
+  .gutter {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    overflow: visible;
+    border-right: none;
+    /* Bottom border replaces the desktop gutter-content divider */
+    border-bottom: 1px solid var(--line);
+    /* Background prevents content from showing through while scrolling */
+    background-color: var(--paper);
+  }
+
+  /* Inner switches to a horizontal row */
+  .gutterInner {
+    position: static;
+    flex-direction: row;
+    padding: var(--size-1) var(--size-3);
+    gap: var(--size-2);
+  }
+
+  /* Marker square is conceptually absent on mobile */
+  .accentSquare {
+    display: none;
+  }
+
+  /* Label is horizontal on mobile — rotation removed */
+  .label {
+    transform: none;
+  }
+}

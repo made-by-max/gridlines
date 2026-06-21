@@ -1,0 +1,26 @@
+.tag {
+  container-type: inline-size;
+  container-name: tag;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-1);
+  padding: var(--size-0) var(--size-1);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}

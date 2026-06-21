@@ -1,0 +1,9 @@
+.contentFrame {
+  border: 1px solid var(--line);
+}
+
+/* The ContentFrame border acts as the top edge of the first child section.
+   Suppress the section's own top border to avoid two lines stacking. */
+.contentFrame > :first-child {
+  border-top: none;
+}

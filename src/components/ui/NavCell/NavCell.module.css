@@ -1,0 +1,31 @@
+.cell {
+  container-type: inline-size;
+  container-name: nav-cell;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: var(--size-2) var(--size-3);
+  border: 1px solid var(--line-2);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-normal);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.cell.active {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cell.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+}

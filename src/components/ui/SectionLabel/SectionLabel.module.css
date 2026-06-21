@@ -1,0 +1,31 @@
+.sectionLabel {
+  container-type: inline-size;
+  container-name: section-label;
+  position: relative;
+  width: var(--size-10);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--size-3);
+  border-right: 1px solid var(--line);
+}
+
+.text {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--tracking-max);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background-color: var(--accent);
+}

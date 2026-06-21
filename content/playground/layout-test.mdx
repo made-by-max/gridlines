@@ -1,0 +1,73 @@
+---
+title: "Layout System Test"
+slug: "layout-test"
+date: "2026-06-20"
+description: "Exercising every usage pattern in the layout system via MDX."
+cover: ""
+demo: ""
+tech: ["React", "CSS Modules"]
+tags: ["Layout", "MDX"]
+---
+
+<ContentFrame>
+
+<Section label="Outcomes">
+  <Text>
+    Single column of text with gutter. This is the simplest usage — prose content paired with a sticky vertical label in the gutter. The label rotates -90° via CSS transform and sticks to the top of the viewport while this section is in view.
+  </Text>
+</Section>
+
+<Section label="Research">
+  <Columns widths={["1fr", "1fr"]}>
+    <Text>
+      Text beside an image, two equal columns. The gutter label stays sticky on the left while both columns scroll together.
+    </Text>
+    <Image src="" alt="placeholder" aspectRatio="4/3" />
+  </Columns>
+</Section>
+
+<Section label="Discovery">
+  <Columns widths={["1fr", "1fr"]} sticky="left">
+    <Text>
+      This column is sticky — it stays pinned to the top of the viewport while the right column (the taller one) scrolls past it. Use this when you have a short descriptive column alongside a long stack of items.
+    </Text>
+    <Stack gap="var(--size-3)">
+      <div style={{height: "120px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+      <div style={{height: "120px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+      <div style={{height: "120px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+      <div style={{height: "120px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+    </Stack>
+  </Columns>
+</Section>
+
+<Section label="Work">
+  <CardGrid minItemWidth="200px" gap="var(--size-3)">
+    <div style={{height: "160px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+    <div style={{height: "160px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+    <div style={{height: "160px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+    <div style={{height: "160px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+    <div style={{height: "160px", background: "var(--paper-2)", border: "1px solid var(--line)"}} />
+  </CardGrid>
+</Section>
+
+<Section label="Process">
+  <Stack gap="var(--size-5)">
+    <Text>
+      Multiple layout blocks under one section label. A Stack here composes two pieces of content with consistent vertical rhythm.
+    </Text>
+    <Columns widths={["1fr", "1fr"]}>
+      <Text>
+        A second content block nested under the same section label via Stack.
+      </Text>
+      <Image src="" alt="placeholder" aspectRatio="16/9" />
+    </Columns>
+  </Stack>
+</Section>
+
+<Section label="Intro" hasGutter={false}>
+  <Text>
+    No gutter. Content fills the full width of the section with no labeled column. The top border still divides this section from the one above, but there is no gutter column and no gutter-related borders.
+  </Text>
+</Section>
+
+</ContentFrame>

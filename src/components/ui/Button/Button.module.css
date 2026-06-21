@@ -1,0 +1,28 @@
+.button {
+  container-type: inline-size;
+  container-name: button;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-1);
+  padding: var(--size-1) var(--size-2);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.arrow {
+  font-size: var(--font-size-base);
+  color: var(--accent);
+  line-height: 1;
+}

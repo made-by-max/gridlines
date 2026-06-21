@@ -1,0 +1,563 @@
+/* ============================================================
+   global.css — Design Token System
+   Architecture : @layer reset → tokens → base → utilities
+   Color        : OKLCH primitives → relative-color semantics
+   Theme        : [data-theme="dark"] + prefers-color-scheme
+   ============================================================ */
+
+/* Layer order declaration — lowest to highest cascade priority.
+   reset    : box-model normalisation only (add a full reset here)
+   tokens   : every custom property — primitives and semantics
+   base     : element-level defaults that reference tokens
+   utilities: typography utility classes                         */
+@layer reset, tokens, base, utilities;
+
+/* ============================================================
+   LAYER: reset
+   Minimal box-model normalisation. Extend with your preferred
+   CSS reset (e.g. Andy Bell's Modern Reset) as needed.
+   ============================================================ */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    min-height: 100svh;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ============================================================
+   LAYER: tokens
+   All custom properties live here, in this order:
+     1.  Font families
+     2.  Font-size primitives
+     3.  Font-weight primitives
+     4.  Line-height primitives
+     5.  Letter-spacing primitives
+     6.  Spacing scale — static
+     7.  Spacing scale — fluid (size-7 and above)
+     8.  Color primitives
+     9.  Color semantics — light theme (default)
+    10.  Color semantics — dark theme
+   ============================================================ */
+@layer tokens {
+  /* ----------------------------------------------------------
+     1. FONT FAMILIES
+     Canonical names use the --font- prefix, which matches
+     existing downstream references in body{} and utility
+     classes. The original --display / --body / --mono aliases
+     have been unified here to resolve the naming inconsistency
+     in messy.css (component code referenced --font-* names
+     that were never defined).
+  ---------------------------------------------------------- */
+  :root {
+    --font-display: "Schibsted Grotesk", sans-serif;
+    --font-body: "Instrument Sans", sans-serif;
+    --font-mono: "Spline Sans Mono", monospace;
+  }
+
+  /* ----------------------------------------------------------
+     2. FONT-SIZE PRIMITIVES
+     Static scale in rem (assumes 16px browser default).
+     Reverse-engineered from all distinct pixel sizes used
+     across the semantic classes in messy.css.
+
+     Judgment calls:
+       --font-size-xs      : 11.5px (.cap) rounded to 11px.
+                             0.5px at caption size is imperceptible.
+       --font-size-body-alt: 17px (prose list items) is a small
+                             intentional distinction from prose-s
+                             (16px). Kept exact rather than rounded.
+       --font-size-display-s: fluid, 20px at the 800px reference
+                             container (clamp 18–24px).
+  ---------------------------------------------------------- */
+  :root {
+    /* body / prose scale */
+    --font-size-xs: 0.6875rem; /*  11px — tag, meta, cap  */
+    --font-size-sm: 0.75rem; /*  12px — eyebrow, vlabel */
+    --font-size-base: 1rem; /*  16px — prose-s         */
+    --font-size-body-alt: 1.0625rem; /*  17px — prose list      */
+    --font-size-md: 1.125rem; /*  18px — body default    */
+    --font-size-lg: 1.375rem; /*  22px — prose-l         */
+
+    /* display scale — fluid clamp values, cqi-based */
+    --font-size-display-xxl: clamp(2.5rem, 7cqi, 5.25rem);
+    --font-size-display-xl: clamp(2.125rem, 5.2cqi, 4.125rem);
+    --font-size-display-l: clamp(1.5rem, 3.2cqi, 2.375rem);
+    --font-size-display-m: clamp(1.375rem, 2.6cqi, 1.875rem);
+    --font-size-display-s: clamp(1.125rem, 2.5cqi, 1.5rem); /* 18–24px, 20px at 800px container */
+  }
+
+  /* ----------------------------------------------------------
+     3. FONT-WEIGHT PRIMITIVES
+  ---------------------------------------------------------- */
+  :root {
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+  }
+
+  /* ----------------------------------------------------------
+     4. LINE-HEIGHT PRIMITIVES
+  ---------------------------------------------------------- */
+  :root {
+    --leading-tightest: 0.96; /* display-xxl                   */
+    --leading-tight: 1; /* display-xl                    */
+    --leading-snug: 1.12; /* display-l / m / s             */
+    --leading-normal: 1.5; /* prose-s                       */
+    --leading-relaxed: 1.6; /* body, prose list              */
+    --leading-loose: 1.68; /* prose-l                       */
+  }
+
+  /* ----------------------------------------------------------
+     5. LETTER-SPACING PRIMITIVES
+     Negative values compress large display type;
+     positive values open up small uppercase labels.
+  ---------------------------------------------------------- */
+  :root {
+    --tracking-tight: -0.04em; /* display-xxl, display-xl              */
+    --tracking-snug: -0.025em; /* display-l, display-m, display-s, .disp */
+    --tracking-normal: 0em; /* body default                          */
+    --tracking-wide: 0.02em; /* cap                                   */
+    --tracking-wider: 0.04em; /* tag, meta                             */
+    --tracking-ultra: 0.16em; /* eyebrow                               */
+    --tracking-max: 0.22em; /* vlabel                                */
+  }
+
+  /* ----------------------------------------------------------
+     6. SPACING SCALE — STATIC
+     0.5rem (8px) steps. --size-0 through --size-6 are
+     static-only. --size-7 and above have fluid companions
+     in section 7; the static tokens remain available for
+     contexts that must not respond to container width.
+  ---------------------------------------------------------- */
+  :root {
+    --size-0: 0.25rem; /*   4px */
+    --size-1: 0.5rem; /*   8px */
+    --size-2: 1rem; /*  16px */
+    --size-3: 1.5rem; /*  24px */
+    --size-4: 2rem; /*  32px */
+    --size-5: 2.5rem; /*  40px */
+    --size-6: 3rem; /*  48px */
+    --size-7: 3.5rem; /*  56px */
+    --size-8: 4rem; /*  64px */
+    --size-9: 4.5rem; /*  72px */
+    --size-10: 5rem; /*  80px */
+    --size-11: 5.5rem; /*  88px */
+    --size-12: 6rem; /*  96px */
+    --size-13: 6.5rem; /* 104px */
+    --size-14: 7rem; /* 112px */
+    --size-15: 7.5rem; /* 120px */
+    --size-20: 10rem; /* 160px */
+    --size-40: 20rem; /* 320px */
+  }
+
+  /* ----------------------------------------------------------
+     7. SPACING SCALE — FLUID (size-7 and above)
+     Uses container query inline units (cqi) so sizes respond
+     to the nearest ancestor with container-type set, not to
+     the viewport. Components opt in by referencing these
+     tokens instead of their static counterparts.
+
+     Formula: clamp(min, N×1cqi, static-value)
+     where N equals the step number (size-7 → 7cqi, etc.).
+
+     This emerges naturally: each step is 8px, and
+     8px ÷ 800px (target full-size container) = 1cqi/step,
+     so the preferred value reaches its max at an 800px
+     container and scales linearly below that.
+
+     Min is set at ~57–60% of max — comfortable lower bound
+     for containers around 400px wide.
+
+     Representative steps (showing the reasoning):
+       --size-7-fluid  clamp(2rem, 7cqi, 3.5rem)
+         max = 3.5rem (56px); min = 2rem (32px, 57% of max)
+         hits max at 800px container (56/800 = 7cqi)
+         hits min at ~457px container
+
+       --size-20-fluid clamp(6rem, 20cqi, 10rem)
+         max = 10rem (160px); min = 6rem (96px, 60% of max)
+         hits max at 800px container; min at ~480px container
+  ---------------------------------------------------------- */
+  :root {
+    --size-7-fluid: clamp(2rem, 7cqi, 3.5rem);
+    --size-8-fluid: clamp(2.25rem, 8cqi, 4rem);
+    --size-9-fluid: clamp(2.5rem, 9cqi, 4.5rem);
+    --size-10-fluid: clamp(3rem, 10cqi, 5rem);
+    --size-11-fluid: clamp(3.25rem, 11cqi, 5.5rem);
+    --size-12-fluid: clamp(3.5rem, 12cqi, 6rem);
+    --size-13-fluid: clamp(4rem, 13cqi, 6.5rem);
+    --size-14-fluid: clamp(4.25rem, 14cqi, 7rem);
+    --size-15-fluid: clamp(4.5rem, 15cqi, 7.5rem);
+    --size-20-fluid: clamp(6rem, 20cqi, 10rem);
+    --size-40-fluid: clamp(12rem, 40cqi, 20rem);
+  }
+
+  /* ----------------------------------------------------------
+     8. COLOR PRIMITIVES
+     One raw OKLCH anchor per color family. All semantic color
+     tokens below are derived from these via relative color
+     syntax — no raw OKLCH values appear in the semantic
+     sections. To shift the entire palette of a family (hue,
+     overall chroma) change only this primitive.
+
+     Conversion notes (hex → OKLCH):
+       Neutral  #1a1813 → oklch(0.14 0.014 85)  warm near-black
+       Accent   #2c4bec → oklch(0.46 0.26 264)  cobalt blue
+       Warm     #e0673a → oklch(0.62 0.175 42)  terracotta orange
+       Positive #14ab66 → oklch(0.66 0.165 155) emerald green
+  ---------------------------------------------------------- */
+  :root {
+    /* warm brown-cream ramp — drives all surfaces, borders, ink */
+    --color-prim-neutral: oklch(0.14 0.014 85);
+
+    /* cobalt blue */
+    --color-prim-accent: oklch(0.46 0.26 264);
+
+    /* terracotta orange */
+    --color-prim-warm: oklch(0.62 0.175 42);
+
+    /* emerald green */
+    --color-prim-positive: oklch(0.66 0.165 155);
+
+    /* absolute white — used as --on-accent in light theme */
+    --color-prim-white: oklch(1 0 0);
+  }
+
+  /* ----------------------------------------------------------
+     9. COLOR SEMANTICS — LIGHT THEME (default)
+     Derived from primitives via relative color syntax.
+     Semantic names are unchanged from messy.css so no
+     downstream component code needs updating.
+
+     Each neutral step keeps the hue (h) of the primitive
+     and explicitly sets L and C. The originals had slight
+     hue drift (85°–95°) across the neutral ramp; here that
+     is collapsed to the primitive hue. The shift is
+     sub-perceptible in the warm cream range.
+  ---------------------------------------------------------- */
+  :root {
+    /* surfaces */
+    --paper: oklch(from var(--color-prim-neutral) 0.96 0.012 h);
+    --surface: oklch(from var(--color-prim-neutral) 0.99 0.004 h);
+    --paper-2: oklch(from var(--color-prim-neutral) 0.93 0.013 h);
+
+    /* borders */
+    --line: oklch(from var(--color-prim-neutral) 0.9 0.014 h);
+    --line-2: oklch(from var(--color-prim-neutral) 0.84 0.016 h);
+
+    /* ink (type) */
+    --ink: var(--color-prim-neutral);
+    --ink-2: oklch(from var(--color-prim-neutral) 0.36 0.03 h);
+    --ink-3: oklch(from var(--color-prim-neutral) 0.48 0.028 h);
+
+    /* accent — cobalt */
+    --accent: var(--color-prim-accent);
+    --accent-deep: oklch(from var(--color-prim-accent) calc(l - 0.09) calc(c - 0.02) h);
+    --accent-soft: oklch(from var(--color-prim-accent) 0.93 calc(c * 0.16) h);
+    --on-accent: var(--color-prim-white);
+
+    /* warm — terracotta */
+    --warm: var(--color-prim-warm);
+    --warm-deep: oklch(from var(--color-prim-warm) calc(l - 0.1) c h);
+    --warm-soft: oklch(from var(--color-prim-warm) 0.93 calc(c * 0.23) h);
+
+    /* positive */
+    --positive: var(--color-prim-positive);
+    --positive-glow: oklch(from var(--color-prim-positive) l c h / 0.45);
+  }
+
+  /* ----------------------------------------------------------
+    10. COLOR SEMANTICS — DARK THEME
+
+     Theme-switching approach:
+       [data-theme="dark"]  manual override to dark
+       [data-theme="light"] manual override to light
+       prefers-color-scheme applies when no manual attribute set
+
+     This gives three states: OS-follows, force-light, force-dark.
+     It preserves the exact mechanism from messy.css, which is
+     the right call for a portfolio with a manual toggle.
+     light-dark() was considered but rejected: it requires the
+     browser to own the switch logic, which makes the "derive
+     dark from light primitives" requirement awkward and reduces
+     explicit readability.
+
+     Both blocks below must stay identical — they are kept
+     adjacent so a diff is immediately visible on any divergence.
+
+     ⚠ Review flags for calculated dark values:
+       --warm / --warm-deep (dark): In the original both resolve
+         to #f2895e — same value, likely a bug. Here they are
+         intentionally differentiated (+0.06 L on deep) to
+         restore the hover/pressed distinction. Verify visually.
+       --accent-soft (dark): Very dark navy (L ≈ 0.18). Text
+         placed on this fill must use --accent (L ≈ 0.62) or
+         lighter — verify contrast in context.
+       --on-accent (dark): Derived from the neutral primitive
+         (near-black), not from the accent family. This is
+         correct — it is the text color on a light-blue button
+         fill in dark mode — but confirm it reads as intended.
+       --ink-3 (dark): Calculated at L ≈ 0.59 on --paper dark
+         (L ≈ 0.12). Estimated contrast ~4.9:1 (AA pass) but
+         verify with your contrast tool of choice.
+  ---------------------------------------------------------- */
+  :root[data-theme="dark"] {
+    /* surfaces */
+    --paper: oklch(from var(--color-prim-neutral) 0.12 c h);
+    --surface: oklch(from var(--color-prim-neutral) 0.16 c h);
+    --paper-2: oklch(from var(--color-prim-neutral) 0.09 c h);
+
+    /* borders */
+    --line: oklch(from var(--color-prim-neutral) 0.2 c h);
+    --line-2: oklch(from var(--color-prim-neutral) 0.25 c h);
+
+    /* ink — lightness scale inverted relative to light theme */
+    --ink: oklch(from var(--color-prim-neutral) 0.96 0.012 h);
+    --ink-2: oklch(from var(--color-prim-neutral) 0.77 0.02 h);
+    --ink-3: oklch(from var(--color-prim-neutral) 0.59 0.022 h);
+
+    /* accent — raised lightness so it reads on dark surfaces */
+    --accent: oklch(from var(--color-prim-accent) 0.62 0.18 h);
+    --accent-deep: oklch(from var(--color-prim-accent) 0.7 0.14 h);
+    --accent-soft: oklch(from var(--color-prim-accent) 0.18 calc(c * 0.27) h);
+    --on-accent: oklch(from var(--color-prim-neutral) 0.11 c h);
+
+    /* warm — raised lightness for legibility on dark bg */
+    --warm: oklch(from var(--color-prim-warm) calc(l + 0.09) calc(c - 0.02) h);
+    --warm-deep: oklch(from var(--color-prim-warm) calc(l + 0.15) calc(c - 0.02) h);
+    --warm-soft: oklch(from var(--color-prim-warm) 0.15 calc(c * 0.23) h);
+
+    /* positive */
+    --positive: oklch(from var(--color-prim-positive) calc(l + 0.08) c h);
+    --positive-glow: oklch(from var(--color-prim-positive) calc(l + 0.08) c h / 0.4);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: oklch(from var(--color-prim-neutral) 0.12 c h);
+      --surface: oklch(from var(--color-prim-neutral) 0.16 c h);
+      --paper-2: oklch(from var(--color-prim-neutral) 0.09 c h);
+      --line: oklch(from var(--color-prim-neutral) 0.2 c h);
+      --line-2: oklch(from var(--color-prim-neutral) 0.25 c h);
+      --ink: oklch(from var(--color-prim-neutral) 0.96 0.012 h);
+      --ink-2: oklch(from var(--color-prim-neutral) 0.77 0.02 h);
+      --ink-3: oklch(from var(--color-prim-neutral) 0.59 0.022 h);
+      --accent: oklch(from var(--color-prim-accent) 0.62 0.18 h);
+      --accent-deep: oklch(from var(--color-prim-accent) 0.7 0.14 h);
+      --accent-soft: oklch(from var(--color-prim-accent) 0.18 calc(c * 0.27) h);
+      --on-accent: oklch(from var(--color-prim-neutral) 0.11 c h);
+      --warm: oklch(from var(--color-prim-warm) calc(l + 0.09) calc(c - 0.02) h);
+      --warm-deep: oklch(from var(--color-prim-warm) calc(l + 0.15) calc(c - 0.02) h);
+      --warm-soft: oklch(from var(--color-prim-warm) 0.15 calc(c * 0.23) h);
+      --positive: oklch(from var(--color-prim-positive) calc(l + 0.08) c h);
+      --positive-glow: oklch(from var(--color-prim-positive) calc(l + 0.08) c h / 0.4);
+    }
+  }
+} /* end @layer tokens */
+
+/* ============================================================
+   LAYER: base
+   Element-level defaults. References token layer only.
+   ============================================================ */
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-md);
+    line-height: var(--leading-relaxed);
+    color: var(--ink);
+  }
+}
+
+/* ============================================================
+   LAYER: utilities
+   Typography utility classes — all values reference tokens.
+   Display type uses cqi (container query inline units)
+   instead of the original vw, so fluid sizing responds to
+   the nearest container rather than the viewport.
+   Requires container-type on an appropriate ancestor.
+   ============================================================ */
+@layer utilities {
+  /* ----- FONT-FAMILY SHORTCUTS ----------------------------- */
+  .disp {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  /* ----- DISPLAY TYPOGRAPHY -------------------------------- */
+
+  .display-xxl {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-extrabold);
+    font-size: var(--font-size-display-xxl);
+    line-height: var(--leading-tightest);
+    letter-spacing: var(--tracking-tight);
+
+    & .em {
+      color: var(--accent);
+    }
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-extrabold);
+    font-size: var(--font-size-display-xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+
+    & .em {
+      color: var(--accent);
+    }
+  }
+
+  .display-l {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-display-l);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+
+    & .em {
+      color: var(--accent);
+    }
+  }
+
+  .display-m {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-display-m);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+
+    & .em {
+      color: var(--accent);
+    }
+  }
+
+  .display-s {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-display-s);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+
+    & .em {
+      color: var(--accent);
+    }
+  }
+
+  /* ----- PROSE TYPOGRAPHY ---------------------------------- */
+
+  .prose-l {
+    font-size: var(--font-size-lg);
+    line-height: var(--leading-loose);
+  }
+
+  .prose-s {
+    font-size: var(--font-size-base);
+    line-height: var(--leading-normal);
+  }
+
+  .prose p strong {
+    color: var(--ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .prose ul li {
+    font-size: var(--font-size-body-alt);
+    line-height: var(--leading-relaxed);
+    color: var(--ink-2);
+  }
+  .prose ul li::before {
+    content: "+";
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* ----- UTILITY TYPE -------------------------------------- */
+
+  /* image caption */
+  .cap {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs); /* 11px, rounded from 11.5px */
+    letter-spacing: var(--tracking-wide);
+    color: var(--ink-3);
+  }
+
+  /* eyebrow label */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: var(--tracking-ultra);
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  /* taxonomy tag */
+  .tag {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  /* vertical gutter label */
+  .vlabel {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: var(--tracking-max);
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* metadata label */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+} /* end @layer utilities */

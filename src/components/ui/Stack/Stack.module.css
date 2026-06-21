@@ -1,0 +1,6 @@
+.stack {
+  container-type: inline-size;
+  container-name: stack;
+  display: flex;
+  flex-direction: column;
+}

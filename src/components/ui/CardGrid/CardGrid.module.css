@@ -1,0 +1,6 @@
+.cardGrid {
+  container-type: inline-size;
+  container-name: card-grid;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--min-item-width), 1fr));
+}

@@ -1,0 +1,89 @@
+.card {
+  container-type: inline-size;
+  container-name: case-study-card;
+}
+
+/* Breakpoint for single-column reflow is in the @container query below.
+   It's in one place so it's easy to tune once the card is in real layouts. */
+.inner {
+  display: flex;
+  border: 1px solid var(--line);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: var(--size-6);
+  border-right: 1px solid var(--line);
+  gap: 0;
+}
+
+@container case-study-card (width < 480px) {
+  .inner {
+    flex-direction: column;
+  }
+
+  .info {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-1);
+}
+
+.titleBlock {
+  padding-top: var(--size-3);
+  padding-bottom: var(--size-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-display-l);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+}
+
+.descBlock {
+  padding-bottom: var(--size-3);
+}
+
+.desc {
+  font-size: var(--font-size-base);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+}
+
+.thumb {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-12) var(--size-6);
+  background-color: var(--paper);
+}
+
+.figure {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.thumbImg {
+  object-fit: cover;
+}
