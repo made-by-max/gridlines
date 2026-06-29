@@ -10,6 +10,9 @@ import type {
   ContentType,
   ContentEntry,
   FrontmatterMap,
+  CaseStudyFrontmatter,
+  BlogFrontmatter,
+  PlaygroundFrontmatter,
 } from "@/types/content";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
@@ -31,8 +34,8 @@ export async function listContent<T extends ContentType>(
 
   return entries.sort(
     (a, b) =>
-      new Date(b.frontmatter.date).getTime() -
-      new Date(a.frontmatter.date).getTime()
+      new Date(b.frontmatter.date ?? 0).getTime() -
+      new Date(a.frontmatter.date ?? 0).getTime()
   );
 }
 
@@ -51,6 +54,57 @@ export async function getContent<T extends ContentType>(
   const Content = await loadMDXComponent(type, slug);
 
   return { frontmatter: frontmatter as FrontmatterMap[T], Content };
+}
+
+export async function getCaseStudies(options?: {
+  draft?: boolean;
+  featured?: boolean;
+}): Promise<CaseStudyFrontmatter[]> {
+  const entries = await listContent("case-studies");
+  return entries
+    .filter((e) => {
+      if (options?.draft === false && e.frontmatter.draft) return false;
+      if (options?.featured === true && !e.frontmatter.featured) return false;
+      return true;
+    })
+    .map((e) => e.frontmatter);
+}
+
+export async function getPlaygroundProjects(options?: {
+  draft?: boolean;
+  featured?: boolean;
+}): Promise<PlaygroundFrontmatter[]> {
+  const entries = await listContent("playground");
+  return entries
+    .filter((e) => {
+      if (options?.draft === false && e.frontmatter.draft) return false;
+      if (options?.featured === true && !e.frontmatter.featured) return false;
+      return true;
+    })
+    .map((e) => e.frontmatter);
+}
+
+export async function getBlogPosts(options?: {
+  draft?: boolean;
+}): Promise<BlogFrontmatter[]> {
+  const entries = await listContent("blog");
+  return entries
+    .filter((e) => {
+      if (options?.draft === false && e.frontmatter.draft) return false;
+      return true;
+    })
+    .map((e) => e.frontmatter)
+    .sort((a, b) =>
+      (b.publishDate ?? "").localeCompare(a.publishDate ?? "")
+    );
+}
+
+export async function getRecentBlogPosts(
+  count: number,
+  options?: { draft?: boolean }
+): Promise<BlogFrontmatter[]> {
+  const posts = await getBlogPosts(options);
+  return posts.slice(0, count);
 }
 
 // Each branch has a fixed directory prefix so the bundler can statically

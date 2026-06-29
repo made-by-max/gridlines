@@ -5,7 +5,7 @@ import type { CaseStudyFrontmatter } from "@/types/content";
 import styles from "./CaseStudyCard.module.css";
 
 interface CaseStudyCardProps {
-  caseStudy: Pick<CaseStudyFrontmatter, "title" | "summary" | "image" | "tags" | "slug">;
+  caseStudy: Pick<CaseStudyFrontmatter, "title" | "description" | "image" | "tags" | "slug">;
 }
 
 export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
@@ -25,9 +25,9 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
           <div className={styles.titleBlock}>
             <h2 className={styles.title}>{caseStudy.title}</h2>
           </div>
-          {caseStudy.summary && (
+          {caseStudy.description && (
             <div className={styles.descBlock}>
-              <p className={styles.desc}>{caseStudy.summary}</p>
+              <p className={styles.desc}>{caseStudy.description}</p>
             </div>
           )}
           <Button href={href}>View case study</Button>

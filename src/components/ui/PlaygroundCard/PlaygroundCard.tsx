@@ -5,7 +5,7 @@ import type { PlaygroundFrontmatter } from "@/types/content";
 import styles from "./PlaygroundCard.module.css";
 
 interface PlaygroundCardProps {
-  playground: Pick<PlaygroundFrontmatter, "title" | "summary" | "image" | "tags" | "slug">;
+  playground: Pick<PlaygroundFrontmatter, "title" | "description" | "image" | "tags" | "slug">;
 }
 
 export function PlaygroundCard({ playground }: PlaygroundCardProps) {
@@ -32,8 +32,8 @@ export function PlaygroundCard({ playground }: PlaygroundCardProps) {
           </Link>
           <span className={styles.arrow} aria-hidden="true">↗</span>
         </div>
-        {playground.summary && (
-          <p className={styles.summary}>{playground.summary}</p>
+        {playground.description && (
+          <p className={styles.summary}>{playground.description}</p>
         )}
         {playground.tags.length > 0 && (
           <div className={styles.tags}>

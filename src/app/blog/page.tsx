@@ -1,20 +1,26 @@
-import Link from "next/link";
-import { listContent } from "@/lib/content";
+import { ContentFrame } from "@/components/layout/ContentFrame";
+import { Section } from "@/components/layout/Section";
+import { OneColumn } from "@/components/layout/OneColumn";
+import { Stack } from "@/components/layout/Stack";
+import { BlogPostCard } from "@/components/ui/BlogPostCard";
+import { getBlogPosts } from "@/lib/content";
 
 export default async function BlogPage() {
-  const entries = await listContent("blog");
+  const posts = await getBlogPosts({ draft: false });
 
   return (
     <main>
-      <h1>Blog</h1>
-      <ul>
-        {entries.map((entry) => (
-          <li key={entry.slug}>
-            <Link href={`/blog/${entry.slug}`}>{entry.frontmatter.title}</Link>
-            <p>{entry.frontmatter.summary}</p>
-          </li>
-        ))}
-      </ul>
+      <ContentFrame>
+        <Section label="Writing">
+          <OneColumn>
+            <Stack>
+              {posts.map((post) => (
+                <BlogPostCard key={post.slug} post={post} />
+              ))}
+            </Stack>
+          </OneColumn>
+        </Section>
+      </ContentFrame>
     </main>
   );
 }

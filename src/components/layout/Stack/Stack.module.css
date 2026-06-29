@@ -3,4 +3,6 @@
   container-name: stack;
   display: flex;
   flex-direction: column;
+  padding-block: var(--size-3);
+  padding-inline: var(--size-4);
 }

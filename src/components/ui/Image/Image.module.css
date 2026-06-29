@@ -1,6 +1,7 @@
 .wrapper {
-  width: 100%;
+  inline-size: 100%;
   background-color: var(--paper-2);
+  border: 1px solid var(--line);
 }
 
 /* When aspectRatio is set, wrapper becomes a fixed-ratio box */
@@ -12,15 +13,15 @@
 /* Default: image at natural dimensions */
 .image {
   display: block;
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 /* With constrained wrapper, image fills and covers the box */
 .imageFill {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
 }

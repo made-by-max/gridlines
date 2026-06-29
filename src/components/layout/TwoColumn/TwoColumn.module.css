@@ -1,0 +1,73 @@
+.twoColumn {
+  position: relative; /* contains the ::after pseudo-element */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* padding-block matches OneColumn — ensures consistent spacing above/below
+     the divider when adjacent to a OneColumn in the same Section */
+}
+
+/* Full-height vertical divider. Absolutely positioned so it always spans the
+   full row height (determined by the taller column), regardless of which column
+   is shorter, taller, or sticky. */
+.twoColumn::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background-color: var(--line);
+  pointer-events: none;
+}
+
+.col,
+.stickyCol {
+  min-width: 0;
+}
+
+.col:first-child,
+.stickyCol:first-child {
+  /*padding-inline-end: var(--size-4);*/
+}
+
+.col:not(:first-child),
+.stickyCol:not(:first-child) {
+  /*padding-inline-start: var(--size-4);*/
+}
+
+/* align-self: start enables sticky — the column's height matches its content
+   so there is scroll range. The ::after pseudo still spans the full row. */
+.stickyCol {
+  position: sticky;
+  inset-block-start: var(--size-4);
+  align-self: start;
+}
+
+@media (width < 800px) {
+  .twoColumn {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hide vertical divider on mobile */
+  .twoColumn::after {
+    display: none;
+  }
+
+  /* Horizontal divider between stacked columns */
+  .col:first-child,
+  .stickyCol:first-child {
+    border-block-end: 1px solid var(--line);
+    padding-inline-end: 0;
+    padding-block-end: var(--size-4);
+  }
+
+  .col:not(:first-child),
+  .stickyCol:not(:first-child) {
+    padding-inline-start: 0;
+    padding-block-start: var(--size-4);
+  }
+
+  .stickyCol {
+    position: static;
+    align-self: auto;
+  }
+}

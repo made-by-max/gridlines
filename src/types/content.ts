@@ -3,8 +3,9 @@ export type ContentType = "case-studies" | "blog" | "playground";
 export interface BaseFrontmatter {
   title: string;
   slug: string;
-  date: string;
-  summary: string;
+  date?: string;
+  intro?: string;
+  description?: string;
   tags: string[];
   image?: string;
   featured: boolean;

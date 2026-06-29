@@ -1,11 +1,9 @@
 .cell {
-  container-type: inline-size;
-  container-name: nav-cell;
   position: relative;
   display: flex;
   align-items: center;
   padding: var(--size-2) var(--size-3);
-  border: 1px solid var(--line-2);
+  border-inline-start: 1px solid var(--line-2);
   text-decoration: none;
   font-family: var(--font-body);
   font-size: var(--font-size-base);
@@ -23,9 +21,12 @@
 .cell.active::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
   background-color: var(--accent);
+}
+
+.cell:last-of-type {
+  border-inline-end: 1px solid var(--line-2);
 }

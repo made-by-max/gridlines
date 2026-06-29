@@ -13,8 +13,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   return (
     <main>
-      <h1>{frontmatter.title}</h1>
-      {frontmatter.summary && <p>{frontmatter.summary}</p>}
       <Content />
     </main>
   );

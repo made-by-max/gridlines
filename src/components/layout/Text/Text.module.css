@@ -1,0 +1,5 @@
+/* Structural grouping only — no typographic rules. Typography inherits from globals.css. */
+.text {
+  padding-block: var(--size-3);
+  padding-inline: var(--size-4);
+}

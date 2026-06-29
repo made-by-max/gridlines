@@ -389,6 +389,13 @@
       --positive-glow: oklch(from var(--color-prim-positive) calc(l + 0.08) c h / 0.4);
     }
   }
+
+  /*LAYOUT TOKENS*/
+
+  :root {
+    --gutter-width: 76px;
+    --max-width: 1280px;
+  }
 } /* end @layer tokens */
 
 /* ============================================================
@@ -401,6 +408,7 @@
     font-size: var(--font-size-md);
     line-height: var(--leading-relaxed);
     color: var(--ink);
+    background-color: var(--paper);
   }
 }
 

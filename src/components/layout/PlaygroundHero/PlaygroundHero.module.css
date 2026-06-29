@@ -1,0 +1,109 @@
+.hero {
+  container-type: inline-size;
+  container-name: playground-hero;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--size-6);
+  align-items: start;
+  padding-block-end: var(--size-6);
+}
+
+/* Left column */
+.left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-1);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-display-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+
+.summary {
+  font-size: var(--font-size-base);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2);
+}
+
+.actionIcon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Right column */
+.right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3);
+}
+
+.imageWrapper {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tech stack — horizontal row of icon+label pairs */
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-3);
+}
+
+.techItem {
+  display: flex;
+  align-items: center;
+  gap: var(--size-1);
+}
+
+.techIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+
+.techLabel {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Collapse to single column at 800px — same breakpoint as Columns */
+@media (width < 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

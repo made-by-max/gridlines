@@ -1,0 +1,148 @@
+---
+title: "Using Voice to Capture Endoscopic Findings"
+intro: I integrated an AI scribe during endoscopic procedures to reduce physicians' cognitive load and report writing time, leveraging creative prototyping for user testing and cross-team collaboration for implementation.
+slug: "voice-endoscopy"
+tags: ["Healthcare", "Voice UI", "0 → 1"]
+image: https://res.cloudinary.com/dha4byfgx/image/upload/v1774800315/voice-featured-image_sndh1d.png
+featured: true
+draft: false
+---
+
+import { Section } from "@/components/layout/Section";
+import { Stack } from "@/components/layout/Stack";
+import { Row } from "@/components/layout/Row";
+import { Text } from "@/components/layout/Text";
+import { Image } from "@/components/ui/Image";
+import { DetailCard } from "@/components/ui/DetailCard";
+import { InformationCard } from "@/components/ui/InformationCard";
+import { ContentFrame } from "@/components/layout/ContentFrame";
+
+<ContentFrame>
+
+<Section label="Intro">
+  <OneColumn>
+    <CaseStudyHero frontmatter={frontmatter} />
+  </OneColumn>
+</Section>
+
+<Section label="Details">
+  <OneColumn>
+    <Row>
+      <DetailCard eyebrow="Role" displayText="Product Designer" />
+      <DetailCard eyebrow="Timeline" displayText="July 2025 - March 2026" />
+      <DetailCard eyebrow="Status" displayText="Shipping October 2026" />
+    </Row>
+  </OneColumn>
+</Section>
+
+<Section label="Problem">
+  <OneColumn>
+    <Text>
+      ## Gastroenterologists spend an average of 13 hours a week on documentation, leading to high levels of burnout.
+
+      The growing complexity of healthcare procedures and regulatory requirements has led to an increase in the amount and the complexity of documentation for each patient encounter.
+
+      At Olympus we explored a number of different avenues to simplify the documentation process, including the use of an ambient AI scribe to capture findings during endoscopic procedures.
+    </Text>
+  </OneColumn>
+  <TwoColumn>
+    <Text>
+      ### Ambient scribes reduce the cognitive load during procedures
+
+      Traditionally, endoscopists have had to rely on their memory to recall the details of a procedure in order to document it after the fact.
+
+      In more complicated procedures with multiple findings, they typically ask the procedure nurse to write down the details of their findings and therapies performed. For example, they might record the size, location, and characteristics of a polyp, along with what type of resection they performed and what container the biopsy is in.
+
+      These details are frequently captured on post-it notes, napkins, and other scraps of paper, which introduces the potential for that information to get lost or damaged. It also distracts the nurse from their primary tasks.
+
+      With an AI scribe, endoscopists are able to speak these details aloud and can be confident that the AI scribe is capturing everything and adding it to their report.
+    </Text>
+    <Image src="https://res.cloudinary.com/dha4byfgx/image/upload/v1774707903/scratch-paper_wmdnuw.jpg" alt="Resection details written on a piece of scrap paper"/>
+  </TwoColumn>
+  <OneColumn>
+    <Text>
+      "Because of ability to use voice I won't forget things that I've seen. If I see something on the way in and then on the way out, I completely forget that I'm looking for something like that. Then at least I've got a recording of me seeing something on the way in and then it's already written down."
+    </Text>
+  </OneColumn>
+</Section>
+
+<Section label="Discovery">
+  <TwoColumn sticky="left">
+    <Text>
+      ## Physicians were excited, but had concerns about control and accuracy
+
+      Our UX Researcher conducted interviews with 12 endoscopists to gauge their interest in a voice solution and identify any concerns they had.
+    </Text>
+    <Stack>
+      <InformationCard body="Doctors were very excited about using voice during a procedure and believed it would save them a significant amount of time"/>
+      <InformationCard body="Most regularly used technologies like Siri or Alexa and were comfortable with voice interfaces"/>
+      <InformationCard body="Doctors wanted to be able to control when the scribe was recording"/>
+      <InformationCard body="They wanted to be sure that the scribe would be able to capture the nuances of an endoscopic procedure and filter out side conversations"/>
+    </Stack>
+  </TwoColumn>
+</Section>
+
+<Section label="User Testing">
+  <OneColumn>
+    <Text>
+      ## User testing a voice interface presented unique challenges
+
+      I wanted to test my initial user flow with endoscopists early on to make sure I was on the right track, but because the primary interface was the doctor's voice it wasn't exactly something I could test in Figma.
+
+      ### Prototyping with video
+
+      I worked with our in-house subject matter experts to create a realistic transcript of a colonoscopy procedure and used ElevenLabs to turn it into an audio recording. Then I put together a 5 minute video using the audio track, images from a procedure room, and a Figma prototype to show what the doctors and nurses would see on the monitor during the procedure.
+
+      The video demonstrated how doctors could use vocal commands to start and stop the recording and showed real time feedback on the monitor so they could be confident it was recording when they wanted and only when they wanted. It also included a handful of off topic conversations.
+    </Text>
+    <video src="https://res.cloudinary.com/dha4byfgx/video/upload/v1774707719/demo-clip_ffvbrz.mp4" width="640" height="360" controls>Your browser does not support the video tag.</video>
+    <Text>
+      I also created a prototype of the post procedure report so that the endoscopists could see that the relevant information had been captured and mapped to the report in a structured format. This also reassured them that their side conversations would not accidentally end up in the report.
+
+      "If this works it is a dream. If we can add all this information while we are doing the procedure and it works well and goes to the report and we just basically have to validate that's amazing. I mean it's really a good thing."
+    </Text>
+  </OneColumn>
+</Section>
+
+<Section label="Design">
+  <OneColumn>
+       <Text>
+    ## The biggest design challenge wasn't the UI — it was coordinating across teams.
+
+    The intra-procedure experience and post procedure report writing experience were owned by different teams, each with their own roadmaps and delivery constraints.
+
+    I partnered closely with the designers, engineers, and product managers from both teams to craft an end-to-end voice experience that spanned multiple touchpoints and integrated into their existing designs without risking their delivery timelines.
+
+    ### Adding microphone controls to the touch screen interface
+
+    The intra-procedure experience used a touch screen connected to the endoscopy tower to capture images and videos. We needed to add microphone controls (in case wake words were not available) and status to their interface.
+       </Text>
+
+    <Image src="https://res.cloudinary.com/dha4byfgx/image/upload/v1774707716/intra-active_yl2u0g.png" alt="voice controls for touch screen" />
+
+     <Text>
+    ### Mapping findings to the correct report fields
+
+    On the post-procedure report, I partnered with the designers on the report team to define how the data would flow from the backend to the report, ensuring that it mapped to the correct fields and formatted the findings with the correct structure.
+     </Text>
+    <Image src="https://res.cloudinary.com/dha4byfgx/image/upload/v1774707716/report-transcript_fnid3t.png" alt="Voice transcript in medical report" />
+ <Text>
+    ### Adhering to EU regulations for AI and medical devices
+
+    We also collaborated closely with our internal regulatory team to ensure we were meeting the guidelines for AI use in the medical field for all the jurisdictions where we planned to sell our voice solution. In order to meet these requirements, our designs had to clearly indicate which fields were populated by AI and include a disclaimer that all AI content be carefully reviewed by a physician.
+ </Text>
+    <Image src="https://res.cloudinary.com/dha4byfgx/image/upload/v1774707714/data-review-cropped_ztttj2.png" alt="A screenshot of the report writing experience with AI tags on certain fields" />
+  </OneColumn>
+</Section>
+
+<Section label="Outcomes">
+  <OneColumn>
+       <Text>
+    ## Faster documentation leads to reduced cognitive load and less burnout
+
+    The overall feedback for the voice scribe was very positive, with doctors reporting that it made the documentation process much easier and saved them a lot of time.
+       </Text>
+  </OneColumn>
+</Section>
+
+</ContentFrame>

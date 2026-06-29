@@ -1,20 +1,26 @@
-import Link from "next/link";
-import { listContent } from "@/lib/content";
+import { ContentFrame } from "@/components/layout/ContentFrame";
+import { Section } from "@/components/layout/Section";
+import { OneColumn } from "@/components/layout/OneColumn";
+import { Stack } from "@/components/layout/Stack";
+import { CaseStudyCard } from "@/components/ui/CaseStudyCard";
+import { getCaseStudies } from "@/lib/content";
 
 export default async function WorkPage() {
-  const entries = await listContent("case-studies");
+  const caseStudies = await getCaseStudies({ draft: false });
 
   return (
     <main>
-      <h1>Work</h1>
-      <ul>
-        {entries.map((entry) => (
-          <li key={entry.slug}>
-            <Link href={`/work/${entry.slug}`}>{entry.frontmatter.title}</Link>
-            <p>{entry.frontmatter.summary}</p>
-          </li>
-        ))}
-      </ul>
+      <ContentFrame>
+        <Section label="Case Studies">
+          <OneColumn>
+            <Stack>
+              {caseStudies.map((cs) => (
+                <CaseStudyCard key={cs.slug} caseStudy={cs} />
+              ))}
+            </Stack>
+          </OneColumn>
+        </Section>
+      </ContentFrame>
     </main>
   );
 }

@@ -1,0 +1,108 @@
+---
+title: "Using Voice to Capture Endoscopic Findings"
+intro: "I integrated an AI voice scribe into endoscopic procedures to reduce physician cognitive load and cut report-writing time — working across clinical, engineering, and product teams to move from creative prototypes to a shipped tool."
+description: "Integrating an AI scribe to reduce physician cognitive load and report-writing time during endoscopic procedures."
+slug: "voice-endoscopy2"
+tags: ["Healthcare", "Voice UI", "0 → 1"]
+image: https://res.cloudinary.com/dha4byfgx/image/upload/v1774800315/voice-featured-image_sndh1d.png
+featured: true
+draft: false
+---
+
+
+import { Section } from "@/components/layout/Section";
+import { Stack } from "@/components/layout/Stack";
+import { Row } from "@/components/layout/Row";
+import { Text } from "@/components/layout/Text";
+import { Image } from "@/components/ui/Image";
+import { DetailCard } from "@/components/ui/DetailCard";
+import { InformationCard } from "@/components/ui/InformationCard";
+import { ContentFrame } from "@/components/layout/ContentFrame";
+
+<ContentFrame>
+
+<CaseStudyHero frontmatter={frontmatter} />
+
+<Section label="Overview">
+  <OneColumn>
+    <Row>
+      <DetailCard eyebrow="Role" displayText="Product Designer" />
+      <DetailCard eyebrow="Timeline" displayText="July 2025 - March 2026" />
+      <DetailCard eyebrow="Status" displayText="Shipping October 2026" />
+    </Row>
+  </OneColumn>
+</Section>
+
+<Section label="Problem">
+  <OneColumn>
+    <Text>
+      Endoscopy physicians dictate findings into a recorder mid-procedure,
+      then spend significant time after each case turning that dictation into
+      a structured report. This adds cognitive load during the procedure and
+      creates a backlog of documentation work afterward.
+    </Text>
+  </OneColumn>
+</Section>
+
+<Section label="Research">
+  <OneColumn>
+    <Text>
+      I shadowed three physicians across a week of procedures to understand
+      where voice capture broke down — interruptions, ambiguous terminology,
+      and inconsistent structure across different physicians' reporting styles.
+    </Text>
+  </OneColumn>
+  <TwoColumn>
+    <Text>
+      Early prototypes focused on structured prompts the AI scribe could use
+      to keep dictation consistent across physicians, without slowing down
+      the procedure itself.
+    </Text>
+    <Image
+      src="https://res.cloudinary.com/dha4byfgx/image/upload/v1774707903/scratch-paper_wmdnuw.jpg"
+      alt="Early prototype of the voice capture interface"
+    />
+  </TwoColumn>
+</Section>
+
+<Section label="Discovery">
+  <TwoColumn sticky="left">
+    <Text>
+      Several distinct insights came out of physician shadowing and
+      follow-up interviews, summarized here.
+    </Text>
+    <Stack gap="md">
+      <InformationCard
+        eyebrow="Insight 01"
+        body="Physicians want to keep both hands on instruments during dictation — any added friction gets abandoned within a session or two."
+      />
+      <InformationCard
+        eyebrow="Insight 02"
+        body="Terminology consistency varies more by physician habit than by hospital standard, which voice prompts need to account for."
+      />
+      <InformationCard
+        eyebrow="Insight 03"
+        body="Report turnaround time was consistently cited as the most valuable improvement, more than dictation accuracy itself."
+      />
+    </Stack>
+  </TwoColumn>
+</Section>
+
+<Section label="Outcome">
+  <OneColumn>
+    <CardGrid minItemWidth="200px" gap="md">
+      <DetailCard eyebrow="Report time" displayText="-42%" />
+      <DetailCard eyebrow="Physicians onboarded" displayText="12" />
+      <DetailCard eyebrow="Pilot duration" displayText="6 weeks" />
+    </CardGrid>
+  </OneColumn>
+  <OneColumn>
+    <Text>
+      Following the pilot, the tool moved into broader rollout across two
+      additional departments, with report turnaround continuing to trend
+      downward as physicians adjusted their dictation habits.
+    </Text>
+  </OneColumn>
+</Section>
+
+</ContentFrame>

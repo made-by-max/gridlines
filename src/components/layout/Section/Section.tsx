@@ -13,9 +13,9 @@ export function Section({ label, hasGutter = true, accentColor, children }: Sect
       {hasGutter && (
         <div className={styles.gutter}>
           <span
-            className={styles.accentSquare}
+            className={styles.accentMark}
             aria-hidden="true"
-            style={accentColor ? { backgroundColor: accentColor } : undefined}
+            style={accentColor ? ({ "--mark-color": accentColor } as React.CSSProperties) : undefined}
           />
           <div className={styles.gutterInner}>
             <span className={styles.label}>{label}</span>

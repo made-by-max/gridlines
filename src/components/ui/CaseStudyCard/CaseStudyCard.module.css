@@ -16,7 +16,7 @@
   flex: 1;
   min-width: 0;
   padding: var(--size-6);
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   gap: 0;
 }
 
@@ -26,8 +26,8 @@
   }
 
   .info {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
+    border-inline-end: none;
+    border-block-end: 1px solid var(--line);
   }
 }
 
@@ -78,7 +78,7 @@
 
 .window {
   position: relative;
-  width: 100%;
+  inline-size: 100%;
   aspect-ratio: 16 / 9;
   background-color: var(--surface);
   overflow: hidden;

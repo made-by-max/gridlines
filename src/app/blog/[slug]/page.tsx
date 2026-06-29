@@ -14,7 +14,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   return (
     <main>
       <h1>{frontmatter.title}</h1>
-      {frontmatter.summary && <p>{frontmatter.summary}</p>}
+      {frontmatter.intro && <p>{frontmatter.intro}</p>}
       <Content />
     </main>
   );

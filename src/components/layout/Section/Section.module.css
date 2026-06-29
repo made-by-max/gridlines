@@ -2,8 +2,8 @@
 
 .section {
   display: grid;
-  grid-template-columns: var(--gutter-width, var(--size-10)) 1fr;
-  border-top: 1px solid var(--line);
+  grid-template-columns: var(--gutter-width) 1fr;
+  border-block-start: 1px solid var(--line);
 }
 
 .noGutter {
@@ -12,35 +12,56 @@
 
 /* Gutter column */
 .gutter {
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   /* overflow: clip does not create a scroll container, so position: sticky
      on .gutterInner is not constrained. It clips the rotated label visually. */
   /*overflow: clip;*/
   position: relative;
-  min-height: var(--size-20);
+  min-block-size: var(--size-20);
 }
 
 /* Sticky container inside the gutter */
 .gutterInner {
   position: sticky;
-  top: 0;
+  inset-block-start: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: var(--size-3);
+  padding-block-start: var(--size-3);
 
   gap: var(--size-2);
 }
 
-/* Small colored marker square at the top of the gutter */
-.accentSquare {
+/* Plus-sign marker at the gutter/content divider intersection */
+.accentMark {
+  --mark-color: var(--accent);
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
   width: 11px;
   height: 11px;
-  flex-shrink: 0;
-  background-color: var(--accent);
+}
+
+.accentMark::before,
+.accentMark::after {
+  content: "";
   position: absolute;
-  top: -5px;
-  right: -5px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--mark-color);
+}
+
+/* Horizontal bar */
+.accentMark::before {
+  width: 9px;
+  height: 1px;
+}
+
+/* Vertical bar */
+.accentMark::after {
+  width: 1px;
+  height: 9px;
 }
 
 /* Gutter label — horizontal text rotated -90deg.
@@ -55,10 +76,16 @@
   transform-origin: top;
 }
 
-/* Content column */
+/* Content column — no padding; each content-block component owns its own spacing */
 .content {
-  padding: var(--size-4);
   min-width: 0;
+}
+
+/* Lighter divider between adjacent top-level content blocks.
+   Scoped to direct children only — never fires inside a OneColumn or TwoColumn's
+   own internal markup. Spacing comes from each component's own padding-block. */
+.content > * + * {
+  border-block-start: 1px solid var(--line-2);
 }
 
 /* ── Mobile layout (<800px) ──────────────────────────────────────── */
@@ -72,12 +99,12 @@
   /* Gutter becomes a horizontal sticky bar above the content */
   .gutter {
     position: sticky;
-    top: 0;
+    inset-block-start: 0;
     z-index: 1;
     overflow: visible;
-    border-right: none;
+    border-inline-end: none;
     /* Bottom border replaces the desktop gutter-content divider */
-    border-bottom: 1px solid var(--line);
+    border-block-end: 1px solid var(--line);
     /* Background prevents content from showing through while scrolling */
     background-color: var(--paper);
   }
@@ -90,8 +117,8 @@
     gap: var(--size-2);
   }
 
-  /* Marker square is conceptually absent on mobile */
-  .accentSquare {
+  /* Marker is conceptually absent on mobile */
+  .accentMark {
     display: none;
   }
 

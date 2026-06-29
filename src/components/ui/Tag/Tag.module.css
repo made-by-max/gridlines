@@ -1,5 +1,5 @@
 .tag {
-  container-type: inline-size;
+  container-type: normal;
   container-name: tag;
   display: inline-flex;
   align-items: center;

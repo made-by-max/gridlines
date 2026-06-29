@@ -1,0 +1,6 @@
+/* Standard single-column content block.
+   padding-block: breathing room at the top and bottom of this block (including
+   space between it and a --line-2 divider drawn by the parent Section).
+   padding-inline: keeps text content from touching the content column edges. */
+.oneColumn {
+}

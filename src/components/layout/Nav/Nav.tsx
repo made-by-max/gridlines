@@ -16,18 +16,20 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className={styles.nav}>
-      <div className={styles.home}>
-        <Link href="/" className={styles.brand}>
-          Max Taylor
-        </Link>
-      </div>
-      <div className={styles.cells}>
-        {NAV_LINKS.map(({ href, label }) => (
-          <NavCell key={href} href={href} active={pathname.startsWith(href)}>
-            {label}
-          </NavCell>
-        ))}
+    <header className={styles.navContainer}>
+      <div className={styles.nav}>
+        <div className={styles.home}>
+          <Link href="/" className={styles.brand}>
+            Max Taylor
+          </Link>
+        </div>
+        <div className={styles.cells}>
+          {NAV_LINKS.map(({ href, label }) => (
+            <NavCell key={href} href={href} active={pathname.startsWith(href)}>
+              {label}
+            </NavCell>
+          ))}
+        </div>
       </div>
     </header>
   );

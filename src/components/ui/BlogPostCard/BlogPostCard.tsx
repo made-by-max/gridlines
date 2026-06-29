@@ -4,7 +4,7 @@ import type { BlogFrontmatter } from "@/types/content";
 import styles from "./BlogPostCard.module.css";
 
 interface BlogPostCardProps {
-  post: Pick<BlogFrontmatter, "title" | "summary" | "tags" | "slug" | "publishDate" | "image">;
+  post: Pick<BlogFrontmatter, "title" | "description" | "tags" | "slug" | "publishDate" | "image">;
 }
 
 export function BlogPostCard({ post }: BlogPostCardProps) {
@@ -19,7 +19,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
           {post.title}
         </Link>
       </h2>
-      {post.summary && <p className={styles.summary}>{post.summary}</p>}
+      {post.description && <p className={styles.summary}>{post.description}</p>}
       {post.tags.length > 0 && (
         <div className={styles.tags}>
           {post.tags.map((tag) => (

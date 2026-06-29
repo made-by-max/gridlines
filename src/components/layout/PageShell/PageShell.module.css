@@ -1,7 +1,7 @@
 .shell {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-block-size: 100svh;
 }
 
 .main {
